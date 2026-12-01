@@ -1,8 +1,11 @@
+import {mountManufacturing} from './manufacturing-ui.js';
+import {mountRequirements} from './requirements-ui.js';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/manrope';
 import '../../src/style.css';
 import './style.css';
 import {todayPacific,parseDollars} from '../../src/personal-data.js';
+import {mountPerformance} from './performance.js';
 import {simplifyLayout} from './layout.js';
 import {mountNotebook} from './notebook.js';
 import {mountWorkbench} from './workbench.js';
@@ -58,12 +61,12 @@ function render() {
   renderTests();
   const actions=state.prototypes.filter(p=>p.stage!=='Retired' && p.nextAction),today=todayPacific();
   $('next-actions').innerHTML=actions.length?actions.map(p=>`<div class="next-action"><span class="action-number">↗</span><div><strong>${esc(p.name)}</strong><p>${esc(p.nextAction)}</p><small class="${p.nextDate && p.nextDate<today?'overdue':''}">${p.nextDate?`${p.nextDate<today?'Overdue · ':''}${esc(p.nextDate)}`:'Choose a date for this action'}</small></div>${editButton('prototypes',p,'Update')}</div>`).join(''):'<p class="empty-state">Record a prototype’s next action to build your development plan. No product safety or material ranking is inferred automatically.</p>';
-  workbench.render();layout.render(state);notebook.render();sharing.changed();
+  workbench.render();layout.render(state);notebook.render();requirements.render();manufacturing.render();sharing.changed();
 }
 function renderComparison() {
   const materials=state.materials.filter(m=>selected.has(m.id));
   $('comparison').innerHTML=materials.map(m=>`<article class="card comparison-card"><div class="comparison-swatch"></div><h3>${esc(m.name)}</h3><p>${esc(m.supplier || 'Supplier not recorded')} · ${esc(m.batch || 'Batch not recorded')}</p><dl>${[['Baseline',esc(state.materials.find(r=>r.id===m.baseMaterialId)?.name || 'No baseline linked')],['What changed',esc(m.modification || 'Not recorded')],['PVC amount / coating',esc(m.pvcContent || 'Not recorded')],['Backing',esc(m.backing || 'Not recorded')],['Preparation',esc(m.preparation || 'Not recorded')],['Thickness',value(m.thickness,'mm')],['Quoted cost',m.cost===null?'Not recorded':`${value(m.cost)} ${esc(m.costUnit)}`],['Energy demand',value(m.energy,'MJ')],['Carbon footprint',value(m.carbon,'kg CO₂e')],['Environmental basis',esc(m.basis || 'Not established')],['Source type',esc(m.sourceType)],['Source reference',esc(m.sourceRef || 'Not recorded')],['Development notes',esc(m.notes || 'None recorded')]].map(([label,text])=>`<div><dt>${label}</dt><dd>${text}</dd></div>`).join('')}</dl></article>`).join('') || '<div class="card empty-state">Select materials above to compare their recorded properties.</div>';
-  renderExperiments(materials);
+  renderExperiments(materials);performance.render();
   $('basis-notes').innerHTML=materials.length?['cost','energy','carbon'].map(metric=>`<p><strong>${{cost:'Cost',energy:'Energy demand',carbon:'Carbon footprint'}[metric]}:</strong> ${esc(compareBasis(materials,metric))}</p>`).join(''):'';
 }
 function renderExperiments(materials){
@@ -165,7 +168,7 @@ $('record-form').addEventListener('submit',async event=>{
 function download(data,name,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('project-download-backup').addEventListener('click',()=>{try{download(JSON.stringify(productSnapshot(state),null,2),'Laura-Product-Development-Backup.json','application/json');toast('Complete product backup downloaded, including attached reports.');}catch(error){$('notice').textContent=error.message;}});
 let pendingRestore=null,restoreExpected=null;
-$('restore-file').addEventListener('change',async()=>{const file=$('restore-file').files[0];if(!file)return;try{if(file.size>12*1024*1024)throw new Error('Choose a product backup smaller than 12 MB; restored project data must fit within 4 MB.');pendingRestore=validateProductSnapshot(JSON.parse((await file.text()).replace(/^\uFEFF/,''))).project;restoreExpected=localStorage.getItem(storageKey);$('product-restore-preview').textContent=`${pendingRestore.materials.length} materials, ${pendingRestore.prototypes.length} prototypes, and ${pendingRestore.tests.length} test records.`;$('product-restore-error').textContent='';$('product-restore-dialog').showModal();}catch(error){$('notice').textContent=error instanceof SyntaxError?'Choose a valid product-development JSON backup.':error.message;}finally{$('restore-file').value='';}});
+$('restore-file').addEventListener('change',async()=>{const file=$('restore-file').files[0];if(!file)return;try{if(file.size>12*1024*1024)throw new Error('Choose a product backup smaller than 12 MB; restored project data must fit within 4 MB.');pendingRestore=validateProductSnapshot(JSON.parse((await file.text()).replace(/^\uFEFF/,''))).project;restoreExpected=localStorage.getItem(storageKey);$('product-restore-preview').textContent=`${pendingRestore.materials.length} materials, ${pendingRestore.prototypes.length} prototypes, and ${pendingRestore.tests.length} test records, ${pendingRestore.requirements.length} requirements, and ${pendingRestore.scenarios.length} projected scenarios.`;$('product-restore-error').textContent='';$('product-restore-dialog').showModal();}catch(error){$('notice').textContent=error instanceof SyntaxError?'Choose a valid product-development JSON backup.':error.message;}finally{$('restore-file').value='';}});
 $('product-cancel-restore').addEventListener('click',()=>$('product-restore-dialog').close());
 $('product-confirm-restore').addEventListener('click',()=>{try{if(!pendingRestore)return;commit(pendingRestore,{expected:restoreExpected,resetComparison:true});pendingRestore=null;$('product-restore-dialog').close();toast('Personal product-development backup restored');}catch(error){$('product-restore-error').textContent=error.message;}});
 $('export-tests').addEventListener('click',()=>{
@@ -180,11 +183,11 @@ const sharing=mountSharing({isDemo:()=>!personal,notify:toast,restore:copy=>{com
   namespace:'laura-product-cloud',table:'product_development_backups',openLabel:'Sign in & share',setupUrl:'https://github.com/jaw6027/MGMT-3450-Team-6/blob/main/cloud/PRODUCT-SETUP.md',
   createSnapshot:()=>productSnapshot(state),validateSnapshot:validateProductSnapshot,contentKey:copy=>JSON.stringify(copy.project),
   report:({includeDetails})=>productReport(state,{includeDetails,demo:!personal}),reportFilename:'Laura-Product-Progress-Report.html',backupFilename:'Laura-Product-Development-Backup.json',
-  previewSnapshot:copy=>`${copy.createdAt?'Copy from '+new Date(copy.createdAt).toLocaleString('en-US',{timeZone:'America/Los_Angeles'})+' (Los Angeles)':'Legacy backup; date not recorded'}: ${copy.project.materials.length} materials, ${copy.project.prototypes.length} prototypes, ${copy.project.tests.length} tests, ${copy.project.expenses.length} expenses, including all photos and attached reports.`,
+  previewSnapshot:copy=>`${copy.createdAt?'Copy from '+new Date(copy.createdAt).toLocaleString('en-US',{timeZone:'America/Los_Angeles'})+' (Los Angeles)':'Legacy backup; date not recorded'}: ${copy.project.materials.length} materials, ${copy.project.prototypes.length} prototypes, ${copy.project.tests.length} tests, ${copy.project.expenses.length} expenses, ${copy.project.requirements.length} requirements, ${copy.project.scenarios.length} projected scenarios, including all photos and attached reports.`,
   reportText:'Download a read-only product progress report, or print it to PDF in your browser. It includes material/prototype names, test methods, source references, results, and retest changes. Private fields are excluded unless selected below. Review before sharing.',
   detailLabel:'Include supplier fields, inventory locations/quantities, notes, prototype photos, and development costs',
-  backupText:'This private copy includes all product materials, inventory, prototypes, photos, tests, retesting links, report attachments, and expenses. It excludes marketing records and sign-in credentials.',
-  restoreText:'This replaces only personal product-development records, photos, attachments, and expenses. Marketing work is unaffected. Download a current complete backup first if needed. Previous cloud copies remain unchanged.',
+  backupText:'This private copy includes all product materials, inventory, prototypes, photos, tests, retesting links, report attachments, expenses, testing requirements, and projected manufacturing scenarios. It excludes marketing records and sign-in credentials.',
+  restoreText:'This replaces only personal product-development records, photos, attachments, expenses, requirements, and projected scenarios. Marketing work is unaffected. Download a current complete backup first if needed. Previous cloud copies remain unchanged.',
   demoMessage:'Choose My project before using personal backups. Demo examples are not uploaded.'
 }});
 const layout=simplifyLayout();
@@ -192,4 +195,7 @@ const notebook=mountNotebook({getProject:()=>state,isPersonal:()=>personal,openF
   selected=new Set(ids);document.querySelectorAll('.compare-check').forEach(box=>{box.checked=selected.has(box.value);});
   renderComparison();layout.reveal('#comparison-details')?.scrollIntoView({behavior:'smooth'});
 }});
+const requirements=mountRequirements({getProject:()=>state,isPersonal:()=>personal,commit,notify:toast});
+const manufacturing=mountManufacturing({getProject:()=>state,isPersonal:()=>personal,commit,notify:toast,download});
+const performance=mountPerformance({getProject:()=>state,getSelected:()=>[...selected]});
 render();

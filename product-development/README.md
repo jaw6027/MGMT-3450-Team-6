@@ -91,3 +91,68 @@ run `npm run test:product:browser` for the complete product browser suite. Set
 
 
 The sample notebook is the default home view. Compare, test records, schedules, and extra tools start closed; navigation and sample result buttons reveal the appropriate section. Each sample keeps test progress and its primary actions visible, with configuration and editing under Sample details & changes. The detailed guide remains under Help. This changes presentation only; saved project data and backup formats are unchanged.
+
+## Graphical material performance comparisons
+
+Open **Compare materials & results**, select up to three existing samples, and open **Material details**. The original configuration cards and experiment table remain available. **Recorded performance charts** uses the same selections; choose a performance category and optionally a recorded acceptance criterion. Record custom criteria in the existing test editor. Use separate sample records for cactus material, PVC changes, and backing changes, linked to their baseline as before.
+
+Charts show individual completed numerical material trials, including signed and zero values. Each chart retains the unit, method/version, conditions, sample size, evidence type, and acceptance criterion. Differences in any of these fields create separate charts; there is no automatic unit conversion, averaging, ranking, or inferred improvement. Each chart starts at zero and labels its own scale. A longer bar does not necessarily mean better performance. Missing, pending, and qualitative-only results are explicitly identified and never plotted as zero. Prototype tests remain in the existing test register. Saving an edited test refreshes the charts automatically.
+
+## Testing requirements and readiness
+
+Choose **My project**, create a prototype version using the existing notebook, then open **Testing requirements & readiness** beneath **Next steps & upcoming tests**. Add a requirement name, acceptance criterion, optional deadline, supporting evidence reference, and notes. Link any number of existing tests targeting that exact prototype version or its primary material. Unscheduled requirements can be saved before tests exist. Create tests with the existing **Record test** workflow, then edit the requirement to link them. Check **Require independent laboratory report evidence** when that is the evidence Laura needs. This is a request for evidence, not proof of laboratory accreditation or regulatory approval.
+
+Filter by prototype version to see a progress bar, status counts, and outstanding requirements. Edit or delete requirements without deleting linked tests or prototype history.
+
+- **Unscheduled:** no linked tests, or no deadline on planned work and no test in progress.
+- **Pending:** linked work remains and is scheduled or in progress.
+- **Overdue:** unfinished work has a requirement/test deadline before today's Los Angeles calendar date. An unlinked overdue requirement is also flagged.
+- **Missing documentation:** all linked tests are complete, but the acceptance criterion or supporting evidence is missing. Every completed test needs an attachment or source reference, or the requirement needs an additional supporting reference. When independent evidence is requested, every linked test must be classified Independent lab report and have its own report/source ID.
+- **Completed:** all linked tests and the requested documentation are recorded. This describes development work, not a passing outcome. Failed recorded outcomes still display a review warning. Completion never establishes glove safety, independent verification, compliance, or certification.
+
+Existing schedules, retest links, results, and prototype actions stay intact. Evidence classifications and references are entered by Laura; the application does not authenticate them. Tests linked to a requirement must remain associated with its prototype or primary material; review those links before changing a prototype's primary material.
+
+## Manufacturing cost and profitability scenarios
+
+Open **Manufacturing scenarios** beneath the requirements tracker. **Add scenario** creates an empty private USD projection; no demonstration forecasts are inserted. Associate it with an existing material combination, prototype version, or the whole project. Save multiple scenarios, edit or delete them, and select up to three for a side-by-side comparison. Results also update as inputs are edited before saving.
+
+Enter these cost bases separately:
+
+- **Per pair:** base material, additional PVC, additional backing, labor, packaging, and variable overhead. Convert sheet or other material quotes into a per-pair assumption yourself. If a purchased composite already includes PVC/backing, put its full per-pair cost in base material and enter zero for those additions.
+- **Once per batch:** other batch costs and allocated fixed costs. Allocate the relevant fixed amount once; exclude all amounts already entered elsewhere.
+- **Commercial assumptions:** selling price per pair, production quantity, and expected sales quantity. Sales cannot exceed production for the batch. Keep cost sources, allocation assumptions, and notes with each scenario.
+
+Blank inputs remain unknown; enter `0` only when zero is intended. USD inputs accept cents, up to $10,000,000 per field. Quantities accept whole pairs from zero to 1,000,000. Negative input costs/prices are rejected, but negative contribution and profit are displayed. Calculations use integer cents; dependent results remain unknown until their inputs are present.
+
+| Measure | Calculation |
+| --- | --- |
+| Variable manufacturing cost per pair | Sum of the six per-pair costs |
+| Total batch cost | Variable cost × production pairs + other batch costs + allocated fixed costs |
+| Estimated revenue | Selling price × expected sales pairs |
+| Contribution per pair | Selling price − variable cost per pair |
+| Estimated batch profit | Revenue − total batch cost |
+| Profit margin | Profit ÷ revenue × 100; undefined at zero revenue |
+| Break-even sales for this batch | Ceiling(total batch cost ÷ selling price); unavailable if the required sales exceed production or a zero price cannot recover positive costs |
+| Cost-volume break-even | Ceiling((fixed + other batch costs) ÷ contribution per pair), assuming equal production and sales; unavailable with zero/negative contribution |
+
+Batch profit charges the entire cost of all produced pairs, including unsold inventory, with no inventory credit or salvage proceeds. The two break-even measures therefore answer different questions. A zero-cost batch can recover its costs at zero sales. No taxes, financing costs, demand forecast, environmental benefit, or business outcome is invented. Enter relevant costs explicitly and review assumptions before relying on a projection.
+
+Each saved scenario has a graphical batch-cost breakdown and numerical results. **Export scenarios CSV** exports all saved scenarios, their assumptions, and derived figures, independent of the comparison selection. Numeric values remain spreadsheet numbers, and free-text fields are protected against spreadsheet formulas. This is a private export: review it before sharing.
+
+## Saving, compatibility, and validation for the enhancements
+
+Requirements and scenarios use the existing product project, local-storage key, full JSON backup/restore, and optional configured product cloud snapshots. Existing version-1 backups load with empty new collections. Restore previews include their counts and still replace only the product project. Browser data clearing can remove local work; download a complete backup regularly. Opening a new backup in an older app version can discard fields that older code does not understand, so use the updated site when restoring enhanced backups.
+
+New requirements and projected scenarios are excluded from the existing shareable progress report, including its optional private-details section. Use complete private backups for recovery and the separate scenario CSV for financial analysis. Nothing is copied to the public venture website or uploaded unless the existing product cloud backup is configured and used. Existing storage limits, cross-tab conflict checks, failed-write protection, and demo/personal isolation continue to apply. Scenarios never alter actual development expenses or marketing spending.
+
+`npm test` includes chart grouping, requirement states/links, manufacturing arithmetic and edge cases, migration, snapshot round-trips, CSV protection, and report privacy. `npm run test:product:browser` now also runs `tests/product-enhancements-browser.js` for reactive charts, requirement management, scenario calculations and comparisons, export, persistence, failure handling, escaped text, mobile layout, and backup restoration. Fixtures are fictional and illustrative. Run the four existing website suites against the committed Pages preview:
+
+```sh
+npm run build:websites
+python -m http.server 4190 --bind 127.0.0.1
+# In a second terminal:
+TEST_URL=http://127.0.0.1:4190/docs/ npm run test:browser
+PRODUCT_TEST_URL=http://127.0.0.1:4190/docs/product-development/ npm run test:product:browser
+CRM_TEST_URL=http://127.0.0.1:4190/docs/customer-relationships/ npm run test:crm:browser
+VENTURE_TEST_URL=http://127.0.0.1:4190/docs/venture/ npm run test:venture:browser
+```
