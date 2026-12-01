@@ -1,3 +1,5 @@
+import {validateScenarios} from './manufacturing.js';
+import {validateRequirements} from './readiness.js';
 export const storageKey='laura-product-development-v1';
 export const materialSources=['Not documented','Supplier information','Internal measurement','Independent lab report','Literature'];
 export const costUnits=['USD / m²','USD / sheet','USD / sample'];
@@ -7,7 +9,7 @@ export const testCategories=['Abrasion','Tear resistance','Grip','Flexibility','
 export const testStatuses=['Planned','In progress','Complete'];
 export const outcomes=['Not assessed','Meets recorded criterion','Does not meet recorded criterion'];
 export const expenseCategories=['Materials','Prototype manufacturing','Shipping','Lab testing','Other'];
-export const emptyProject=()=>({version:1,materials:[],prototypes:[],tests:[],expenses:[]});
+export const emptyProject=()=>({version:1,materials:[],prototypes:[],tests:[],expenses:[],requirements:[],scenarios:[]});
 export function validatePhoto(file) {
   if(!file || !['image/png','image/jpeg'].includes(file.type) || typeof file.name!=='string' || !file.name.trim() || file.name.length>3000 || typeof file.data!=='string' || file.data.length>480000 || !/^[A-Za-z0-9+/]*={0,2}$/.test(file.data))throw new Error('Prototype photos must be PNG or JPEG, up to 350 KB each.');
   let bytes;try{bytes=atob(file.data);}catch{throw new Error('Photo data is invalid.');}
@@ -76,7 +78,9 @@ export function validateProject(value) {
     if(result.targetKind==='project')result.targetId='';else if(!targets[result.targetKind].has(result.targetId))throw new Error('Choose an existing record for the expense.');
     return result;
   });
-  return {version:1,materials,prototypes,tests,expenses};
+  const requirements=validateRequirements(value.requirements,{base,text,date,prototypeIds,prototypes,tests});
+  const scenarios=validateScenarios(value.scenarios,{base,text,choice,materialIds,prototypeIds});
+  return {version:1,materials,prototypes,tests,expenses,requirements,scenarios};
 }
 export function saveRecord(project,kind,record) {const next=structuredClone(project);const index=next[kind].findIndex(r=>r.id===record.id);if(index<0)next[kind].unshift(record);else next[kind][index]=record;return validateProject(next);}
 export function compareBasis(materials,metric) {
