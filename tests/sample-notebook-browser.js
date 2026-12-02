@@ -33,13 +33,60 @@ try{
   await expect(page.locator('#experiment-results')).toBeVisible();
   await expect(page.locator('#comparison .comparison-card')).toHaveCount(2);
   await expect(page.locator('#experiment-results')).toContainText('PVC bending trial');
+
+  const baseline=page.locator('.sample-card').filter({has:page.getByRole('heading',{name:'Cactus baseline',exact:true})});
+  await baseline.getByRole('button',{name:'Record a test',exact:true}).click();
+  const fillFields=async fields=>{
+    for(const [label,value] of Object.entries(fields))await page.getByLabel(label,{exact:true}).fill(value);
+  };
+  await page.getByLabel('Test category',{exact:true}).selectOption('Tear resistance');
+  await page.getByLabel('Test status',{exact:true}).selectOption('Complete');
+  await fillFields({
+    'Test name':'Classroom tear trial',
+    'Test / planned date':'2026-12-01',
+    'Method / standard and version':'Fictional classroom protocol v1',
+    'Test conditions':'Dry, room temperature',
+    'Tester / lab name':'Classroom example',
+    'Sample size':'3',
+    'Numeric result':'12',
+    'Result unit':'N'
+  });
+  await page.getByRole('button',{name:'Save record',exact:true}).click();
+  const experiments=page.locator('#experiment-results');
+  const matchTest=experiments.getByRole('button',{name:'Record matching test on Cactus + PVC',exact:true});
+  await baseline.getByRole('button',{name:'View sample results',exact:true}).click();
+  await expect(matchTest).toHaveCount(0);
+  await variant.getByRole('button',{name:'Compare with baseline',exact:true}).click();
+  await expect(matchTest).toHaveCount(1);
+  await matchTest.click();
+  await expect(page.getByLabel('Test target',{exact:true}).locator('option:checked')).toHaveText('Material · Cactus + PVC');
+  for(const [label,value] of Object.entries({
+    'Test name':'Classroom tear trial',
+    'Test category':'Tear resistance',
+    'Test status':'Planned',
+    'Method / standard and version':'Fictional classroom protocol v1',
+    'Test conditions':'Dry, room temperature',
+    'Sample size':'3',
+    'Result unit':'N',
+    'Test / planned date':'',
+    'Tester / lab name':'',
+    'Numeric result':'',
+    'Qualitative result':''
+  }))await expect(page.getByLabel(label,{exact:true})).toHaveValue(value);
+  await expect(page.getByLabel('Test conditions',{exact:true})).toBeVisible();
+  await page.getByLabel('Test status',{exact:true}).selectOption('Complete');
+  await fillFields({'Test / planned date':'2026-12-01','Tester / lab name':'Classroom example','Numeric result':'18'});
+  await page.getByRole('button',{name:'Save record',exact:true}).click();
+  await expect(experiments.getByRole('row').filter({hasText:'Cactus baseline'})).toContainText('12 N');
+  await expect(experiments.getByRole('row').filter({hasText:'Cactus + PVC'}).filter({hasText:'Classroom tear trial'})).toContainText('18 N');
+
   await page.getByLabel('Find a sample',{exact:true}).fill('nothing-matches');
   await expect(page.locator('#sample-cards')).toContainText('No samples match');
   await page.getByLabel('Find a sample',{exact:true}).fill('PVC');
   await expect(page.locator('.sample-card')).toHaveCount(1);
   await page.reload();
   await expect(page.locator('.sample-card')).toHaveCount(2);
-  const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),storageKey);assert.equal(saved.materials.length,2);assert.equal(saved.tests.length,1);
+  const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),storageKey);assert.equal(saved.materials.length,2);assert.equal(saved.tests.length,3);
   await page.locator('#sample-notebook').scrollIntoViewIfNeeded();await page.screenshot({path:'../notebook-desktop.png'});
   await page.setViewportSize({width:390,height:844});await page.locator('#sample-notebook').scrollIntoViewIfNeeded();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:'../notebook-mobile.png'});
@@ -47,5 +94,5 @@ try{
   const p=demoProject();p.materials[0].name='<img src=x onerror=alert(1)>';
   await page.evaluate(({p,key})=>localStorage.setItem(key,JSON.stringify(p)),{p,key:storageKey});await page.reload();
   await expect(page.locator('#sample-cards img')).toHaveCount(0);assert.deepEqual(errors,[]);
-  console.log('Sample notebook passed: empty start, sample/variation/test creation, correct target, baseline comparison, search, persistence, escaping, and mobile layout.');
+  console.log('Sample notebook passed: sample and variation creation, matching test setup, independent results, baseline comparison, search, persistence, escaping, and mobile layout.');
 }finally{await browser.close();}

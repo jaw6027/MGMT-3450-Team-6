@@ -71,7 +71,16 @@ function renderComparison() {
 }
 function renderExperiments(materials){
   const tests=materialExperimentTests(state,materials.map(m=>m.id));
-  $('experiment-results').innerHTML=`<h3>Experiment results for selected samples</h3><p class="section-intro">Keep each combination and batch separate. Compare the same category, method, conditions, units, and sample size. These are individual records, not averages or a best-material ranking. Prototype tests stay under Test records & evidence.</p><div class="table-wrap"><table><thead><tr><th>Sample / test</th><th>Status / evidence / date</th><th>Method / conditions</th><th>Sample size</th><th>Result / unit</th><th>Criterion / outcome</th><th>Record</th></tr></thead><tbody>${tests.map(t=>`<tr><td><strong>${esc(state.materials.find(m=>m.id===t.targetId)?.name)}</strong><small>${esc(t.name)} · ${esc(t.category)}</small></td><td>${esc(t.status)}<small>${esc(t.evidence)} · ${esc(t.date || 'No result date')}</small></td><td>${esc(t.method || 'Not recorded')}<small>${esc(t.conditions || 'Conditions not recorded')}</small></td><td>${t.sampleSize ?? 'Not recorded'}</td><td>${t.status==='Complete'?(t.result===null?esc(t.qualitative):value(t.result,t.unit)):'Pending'}<small>${t.result!==null?esc(t.qualitative):''}</small></td><td>${esc(t.criterion || 'Not recorded')}<small>${esc(t.outcome)}</small></td><td><button class="button" data-view-test="${esc(t.id)}" aria-label="Experiment details: ${esc(t.name)}">Details</button></td></tr>`).join('') || '<tr><td colspan="7">No material tests for these selections. Record a test and choose Material as its target.</td></tr>'}</tbody></table></div><p class="planner-caption">An empty PVC or backing field means unknown. Use “None (confirmed)” only when established. Supplier cactus-based material may already contain coatings or binders.</p>`;
+  const changedSample=materials.length===2
+    ? materials.find(sample=>materials.some(baseline=>baseline.id===sample.baseMaterialId))
+    : undefined;
+  const rows=tests.map(t=>{
+    const matchingAction=personal && changedSample && t.status==='Complete' && t.targetId===changedSample.baseMaterialId
+      ? `<button class="button" data-match-test="${esc(t.id)}" data-match-sample="${esc(changedSample.id)}" aria-label="Record matching test on ${esc(changedSample.name)}">Record matching test</button>`
+      : '';
+    return `<tr><td><strong>${esc(state.materials.find(m=>m.id===t.targetId)?.name)}</strong><small>${esc(t.name)} · ${esc(t.category)}</small></td><td>${esc(t.status)}<small>${esc(t.evidence)} · ${esc(t.date || 'No result date')}</small></td><td>${esc(t.method || 'Not recorded')}<small>${esc(t.conditions || 'Conditions not recorded')}</small></td><td>${t.sampleSize ?? 'Not recorded'}</td><td>${t.status==='Complete'?(t.result===null?esc(t.qualitative):value(t.result,t.unit)):'Pending'}<small>${t.result!==null?esc(t.qualitative):''}</small></td><td>${esc(t.criterion || 'Not recorded')}<small>${esc(t.outcome)}</small></td><td><button class="button" data-view-test="${esc(t.id)}" aria-label="Experiment details: ${esc(t.name)}">Details</button>${matchingAction}</td></tr>`;
+  }).join('');
+  $('experiment-results').innerHTML=`<h3>Experiment results for selected samples</h3><p class="section-intro">Keep each combination and batch separate. Compare the same category, method, conditions, units, and sample size. These are individual records, not averages or a best-material ranking. Prototype tests stay under Test records & evidence.</p><div class="table-wrap"><table><thead><tr><th>Sample / test</th><th>Status / evidence / date</th><th>Method / conditions</th><th>Sample size</th><th>Result / unit</th><th>Criterion / outcome</th><th>Record</th></tr></thead><tbody>${rows || '<tr><td colspan="7">No material tests for these selections. Record a test and choose Material as its target.</td></tr>'}</tbody></table></div><p class="planner-caption">An empty PVC or backing field means unknown. Use “None (confirmed)” only when established. Supplier cactus-based material may already contain coatings or binders.</p>`;
 }
 function renderTests(){
   const tests=filteredTests(state,{query:$('test-search').value,status:$('test-status').value,evidence:$('test-evidence').value});
@@ -123,7 +132,7 @@ function openForm(kind,record=null,view=false,defaults={}){
     const attachment=$('record-fields').querySelector('.report-field');$('record-fields').append(details);
     for(const key of ['dueDate','method','conditions','operator','sampleSize','criterion','outcome','sourceRef','retestOf','changeMade','notes'])details.querySelector('.record-fields').append($(`field-${key}`).closest('.form-field'));
     details.querySelector('.record-fields').append(attachment);
-    details.open=view || $('field-status').value==='Complete' || Boolean(initial.retestOf);
+    details.open=view || $('field-status').value==='Complete' || Boolean(initial.retestOf || defaults.method);
     $('field-status').addEventListener('change',()=>{if($('field-status').value==='Complete')details.open=true;});
     if(!view)$('record-help').textContent='Name the test and choose the sample. Save a plan now, or choose Complete to record a result and its testing details.';
   }
@@ -134,6 +143,15 @@ $('new-combination').addEventListener('click',()=>{const base=state.materials.fi
 $('new-material').addEventListener('click',()=>openForm('materials'));
 $('new-prototype').addEventListener('click',()=>openForm('prototypes'));
 $('new-test').addEventListener('click',()=>openForm('tests'));
+$('experiment-results').addEventListener('click',event=>{
+  const button=event.target.closest('[data-match-test]');
+  if(!button || !personal)return;
+  const test=state.tests.find(record=>record.id===button.dataset.matchTest);
+  const sample=state.materials.find(material=>material.id===button.dataset.matchSample);
+  if(!test || !sample)return;
+  const {name,category,method,conditions,sampleSize,unit}=test;
+  openForm('tests',null,false,{targetKind:'material',targetId:sample.id,name,category,method,conditions,sampleSize,unit});
+});
 document.querySelector('main').addEventListener('click',event=>{
   const button=event.target.closest('.edit-record');if(button)openForm(button.dataset.kind,state[button.dataset.kind].find(r=>r.id===button.dataset.id));
   const details=event.target.closest('[data-view-test]');if(details)openForm('tests',state.tests.find(t=>t.id===details.dataset.viewTest),true);
