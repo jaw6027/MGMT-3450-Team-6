@@ -33,26 +33,33 @@
 /* Product extensions reuse the existing forest/olive palette and controls. */
 .enhancement-card{padding:24px;margin:16px 0;min-width:0}.enhancement-card p,.performance-trial span,.requirement-item{overflow-wrap:anywhere}.enhancement-controls,.enhancement-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.enhancement-controls label,.enhancement-form label{display:grid;gap:6px;font-weight:600}.enhancement-form fieldset{grid-column:1/-1;min-width:0;border:1px solid #dce5d1;padding:16px;border-radius:12px}.enhancement-form input:not([type=checkbox]),.enhancement-form textarea,.enhancement-form select,.enhancement-controls select,#requirement-filter{width:100%;max-width:100%;box-sizing:border-box;padding:10px;border:1px solid #bac9b6;border-radius:8px;background:#fff;color:#29442d;font:inherit}.enhancement-form input[type=checkbox],.check-choice input{width:18px;height:18px}.check-choice{display:flex!important;align-items:center;gap:8px;padding:8px 0}.performance-group,.requirement-item,.scenario-item{border-top:1px solid #dce5d1;margin-top:20px;padding-top:16px}.performance-trial{display:grid;grid-template-columns:minmax(100px,1fr) minmax(120px,2fr);gap:8px;align-items:center;margin:12px 0}.performance-trial svg{width:100%;height:36px;color:#537b45}.performance-trial span{grid-column:1/-1}.scenario-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scenario-metrics>div{padding:10px;background:#f3f6ee;border-radius:8px}.scenario-metrics dt{font-size:13px;color:#52664e}.scenario-metrics dd{margin:4px 0 0;font-weight:700;overflow-wrap:anywhere}.cost-breakdown{display:grid;gap:10px;margin:16px 0}.cost-track{height:10px;background:#e9eedf;border-radius:6px;overflow:hidden}.cost-track>span{display:block;height:100%;background:#68884e}#requirement-dialog,#scenario-dialog{max-width:760px;width:calc(100% - 32px);box-sizing:border-box;max-height:90vh;overflow:auto}#requirement-error,#scenario-error{color:#9a382f}#readiness-summary progress{width:100%;height:18px;accent-color:#537b45}#scenario-comparison table{min-width:580px}#scenario-comparison th,#scenario-comparison td{white-space:normal;overflow-wrap:anywhere;min-width:135px}#scenario-comparison caption{text-align:left;padding:12px 0}.enhancement-card button{margin:4px 0}#scenario-live{margin:18px 0}#requirement-list:empty{display:none}@media(max-width:650px){.enhancement-controls,.enhancement-form,.scenario-metrics{grid-template-columns:1fr}.enhancement-card{padding:16px}.performance-trial{grid-template-columns:1fr}.performance-trial span{grid-column:auto}.enhancement-form fieldset{padding:12px}#requirement-dialog,#scenario-dialog{padding:16px}}
 
-/* Keep actions and the current section visible against the light workspace. */
+/* Give the section links their own surface against the light sidebar. */
+.sidebar nav {
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #173a2b;
+}
+
 .sidebar nav a {
-  border: 1px solid #829289;
-  background: #fff;
-  color: #294635;
+  border: 1px solid #7a9c88;
+  background: #28513e;
+  color: #fff;
 }
 
 .sidebar nav a:hover {
-  background: #e7f0eb;
+  background: #35674e;
 }
 
 .sidebar nav a.active {
-  border-color: #234d39;
-  background: #234d39;
-  color: #fff;
+  border-color: #dceabb;
+  background: #dceabb;
+  color: #173a2b;
   font-weight: 750;
 }
 
 .sidebar nav a:focus-visible {
-  outline: 2px solid #284f65;
+  outline: 2px solid #f1f7d9;
   outline-offset: 2px;
 }
 
