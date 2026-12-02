@@ -21,7 +21,7 @@
 @media(max-width:620px){.sidebar{flex-wrap:wrap;gap:12px}.sidebar nav{width:100%;justify-content:space-between;gap:2px}.sidebar nav a{padding:8px 4px}.page-heading{flex-wrap:wrap}.page-heading .page-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}.page-heading .button{font-size:12px;margin-top:0;padding:10px}.backup-bar .page-actions{flex-wrap:wrap}}
 #experiment-results{margin:26px 0 20px}#experiment-results h3{font-size:15px}#experiment-results table{font-size:13px}#experiment-results td{min-width:110px;white-space:normal;overflow-wrap:anywhere;line-height:1.8}#experiment-results td small{display:block;color:#738365;font-size:12px}#experiment-results .button{font-size:12px}
 
-#sample-notebook{margin:28px 0 36px}#sample-notebook .section-heading{align-items:center}#sample-notebook .eyebrow{margin-bottom:8px}.notebook-path{display:flex;gap:20px;flex-wrap:wrap;padding:18px 20px;background:#edf3e6;border-radius:10px;color:#416038;font-size:14px}.notebook-path span{display:flex;align-items:center;gap:9px}.notebook-path b{display:grid;place-items:center;width:25px;height:25px;background:white;border-radius:50%;font-size:13px}.notebook-mode{font-size:13px;line-height:1.8;color:#637758;margin:16px 0}.notebook-search{display:block;font-size:13px;color:#416038;max-width:460px}.notebook-search input{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #d5dfcb;border-radius:7px;background:white}.sample-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sample-card{min-width:0;padding:23px;overflow-wrap:anywhere}.sample-card h3{font:650 19px 'Manrope Variable',sans-serif;line-height:1.5;color:#355431;margin:14px 0 4px}.sample-batch{font-size:13px;color:#78876c;margin-bottom:16px}.sample-card dl{font-size:13px;line-height:1.7}.sample-card dl>div{display:grid;grid-template-columns:115px minmax(0,1fr);gap:10px;border-top:1px solid #edf0e7;padding:9px 0}.sample-card dt{color:#75866a}.sample-card dd{margin:0;color:#365431}.sample-progress{font-size:13px;color:#637758;margin:16px 0}.sample-actions{display:flex;flex-wrap:wrap;gap:8px}.sample-actions .button{font-size:12px;padding:10px}.sample-actions .button:first-child{background:#42683b;color:white;border-color:#42683b}.sample-cards>.empty-state{grid-column:1/-1}button:focus-visible,input:focus-visible{outline:2px solid #416c38;outline-offset:3px}
+#sample-notebook{margin:28px 0 36px}#sample-notebook .section-heading{align-items:center}#sample-notebook .eyebrow{margin-bottom:8px}.notebook-path{display:flex;gap:20px;flex-wrap:wrap;padding:18px 20px;background:#edf3e6;border-radius:10px;color:#416038;font-size:14px}.notebook-path span{display:flex;align-items:center;gap:9px}.notebook-path b{display:grid;place-items:center;width:25px;height:25px;background:white;border-radius:50%;font-size:13px}.notebook-mode{font-size:13px;line-height:1.8;color:#637758;margin:16px 0}.notebook-search{display:block;font-size:13px;color:#416038;max-width:460px}.notebook-search input{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #d5dfcb;border-radius:7px;background:white}.sample-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sample-card{min-width:0;padding:23px;overflow-wrap:anywhere}.sample-card h3{font:650 19px 'Manrope Variable',sans-serif;line-height:1.5;color:#355431;margin:14px 0 4px}.sample-batch{font-size:13px;color:#78876c;margin-bottom:16px}.sample-card dl{font-size:13px;line-height:1.7}.sample-card dl>div{display:grid;grid-template-columns:115px minmax(0,1fr);gap:10px;border-top:1px solid #edf0e7;padding:9px 0}.sample-card dt{color:#75866a}.sample-card dd{margin:0;color:#365431}.sample-progress{font-size:13px;color:#637758;margin:16px 0}.sample-actions{display:flex;flex-wrap:wrap;gap:8px}.sample-actions .button{font-size:12px;padding:10px}.sample-cards>.empty-state{grid-column:1/-1}button:focus-visible,input:focus-visible{outline:2px solid #416c38;outline-offset:3px}
 @media(max-width:1000px){.sample-cards{grid-template-columns:1fr}}@media(max-width:620px){.notebook-path{gap:12px;flex-direction:column}.sample-card{padding:18px}.sample-card dl>div{grid-template-columns:95px minmax(0,1fr)}.sidebar nav{flex-wrap:wrap}.sidebar nav a{flex:1 0 28%}}
 .experiment-guide{background:#edf4e5;border-left:4px solid #52763e;border-radius:7px;padding:18px 22px;margin:16px 0 20px;color:#304c2e}.experiment-guide h3{font-size:15px;margin:0 0 10px;font-weight:750}.experiment-guide ol{padding-left:22px;margin:12px 0}.experiment-guide li{font-size:14px;line-height:1.8;margin:8px 0}.experiment-guide strong{font-weight:750}.experiment-guide p{font-size:14px;line-height:1.8;margin:12px 0 0}
 
@@ -32,3 +32,73 @@
 
 /* Product extensions reuse the existing forest/olive palette and controls. */
 .enhancement-card{padding:24px;margin:16px 0;min-width:0}.enhancement-card p,.performance-trial span,.requirement-item{overflow-wrap:anywhere}.enhancement-controls,.enhancement-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.enhancement-controls label,.enhancement-form label{display:grid;gap:6px;font-weight:600}.enhancement-form fieldset{grid-column:1/-1;min-width:0;border:1px solid #dce5d1;padding:16px;border-radius:12px}.enhancement-form input:not([type=checkbox]),.enhancement-form textarea,.enhancement-form select,.enhancement-controls select,#requirement-filter{width:100%;max-width:100%;box-sizing:border-box;padding:10px;border:1px solid #bac9b6;border-radius:8px;background:#fff;color:#29442d;font:inherit}.enhancement-form input[type=checkbox],.check-choice input{width:18px;height:18px}.check-choice{display:flex!important;align-items:center;gap:8px;padding:8px 0}.performance-group,.requirement-item,.scenario-item{border-top:1px solid #dce5d1;margin-top:20px;padding-top:16px}.performance-trial{display:grid;grid-template-columns:minmax(100px,1fr) minmax(120px,2fr);gap:8px;align-items:center;margin:12px 0}.performance-trial svg{width:100%;height:36px;color:#537b45}.performance-trial span{grid-column:1/-1}.scenario-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scenario-metrics>div{padding:10px;background:#f3f6ee;border-radius:8px}.scenario-metrics dt{font-size:13px;color:#52664e}.scenario-metrics dd{margin:4px 0 0;font-weight:700;overflow-wrap:anywhere}.cost-breakdown{display:grid;gap:10px;margin:16px 0}.cost-track{height:10px;background:#e9eedf;border-radius:6px;overflow:hidden}.cost-track>span{display:block;height:100%;background:#68884e}#requirement-dialog,#scenario-dialog{max-width:760px;width:calc(100% - 32px);box-sizing:border-box;max-height:90vh;overflow:auto}#requirement-error,#scenario-error{color:#9a382f}#readiness-summary progress{width:100%;height:18px;accent-color:#537b45}#scenario-comparison table{min-width:580px}#scenario-comparison th,#scenario-comparison td{white-space:normal;overflow-wrap:anywhere;min-width:135px}#scenario-comparison caption{text-align:left;padding:12px 0}.enhancement-card button{margin:4px 0}#scenario-live{margin:18px 0}#requirement-list:empty{display:none}@media(max-width:650px){.enhancement-controls,.enhancement-form,.scenario-metrics{grid-template-columns:1fr}.enhancement-card{padding:16px}.performance-trial{grid-template-columns:1fr}.performance-trial span{grid-column:auto}.enhancement-form fieldset{padding:12px}#requirement-dialog,#scenario-dialog{padding:16px}}
+
+/* Keep actions and the current section visible against the light workspace. */
+.sidebar nav a {
+  border: 1px solid #829289;
+  background: #fff;
+  color: #294635;
+}
+
+.sidebar nav a:hover {
+  background: #e7f0eb;
+}
+
+.sidebar nav a.active {
+  border-color: #234d39;
+  background: #234d39;
+  color: #fff;
+  font-weight: 750;
+}
+
+.sidebar nav a:focus-visible {
+  outline: 2px solid #284f65;
+  outline-offset: 2px;
+}
+
+.sample-actions .button,
+#experiment-results .button {
+  border-color: #829289;
+  color: #294635;
+}
+
+.sample-actions [data-sample-action="compare"] {
+  border-color: #56798a;
+  background: #e9f2f6;
+  color: #254756;
+}
+
+.sample-actions [data-sample-action="compare"]:hover {
+  background: #d5e6ee;
+}
+
+.sample-actions [data-sample-action="test"],
+#experiment-results [data-match-test] {
+  border-color: #234d39;
+  background: #234d39;
+  color: #fff;
+}
+
+.sample-actions [data-sample-action="test"]:enabled:hover,
+#experiment-results [data-match-test]:hover {
+  border-color: #193d2c;
+  background: #193d2c;
+}
+
+#experiment-results .button + .button {
+  margin-top: 6px;
+}
+
+.sample-details > summary {
+  width: fit-content;
+  padding: 8px 12px;
+  border: 1px solid #829289;
+  border-radius: 6px;
+  background: #fff;
+  color: #294635;
+}
+
+.sample-details > summary:hover,
+.sample-details[open] > summary {
+  background: #e7f0eb;
+}
