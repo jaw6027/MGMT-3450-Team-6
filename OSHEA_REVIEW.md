@@ -1,13 +1,13 @@
 # Oshea’s final product-notebook review
 
-Updated December 9, 2026. This is a walkthrough to perform and a record of the handoff review; it does not claim Oshea or Laura has completed the steps below.
+Updated December 10, 2026. This is a walkthrough to perform and a record of the handoff review; it does not claim Oshea or Laura has completed the steps below.
 
 ## Findings already established
 
 - Woods’s December 2 feedback says the four requested prototype areas are well covered. His remaining refinement is client handoff using real inputs and a short operating guide.
-- The quick-start guide and shared checklist are in draft PR #2. GitHub reports the PR has no merge conflicts; it remains unmerged.
+- Oshea authorized PR #2 to merge on December 10. GitHub confirms it is merged and closed; the guide and checklist are on main.
 - GitHub’s repository metadata reports `has_pages: false`: hosted access must be enabled and verified by a repository owner/admin before sharing expected Pages URLs as working websites. Downloaded files remain the immediate access route.
-- The prior validation run passed all 52 unit tests and the guide’s local file/section links. Browser checks were blocked by a missing Chromium executable and an HTTP 403 on its download.
+- The latest validation passed all 52 unit tests, six existing browser suites and a fictional inquiry-to-CRM rehearsal. Marketing, CRM and product JSON recovery passed in fresh browser sessions. See HANDOFF.md for scope and remaining client steps.
 - Email searches for MGMT 3450 final/submission instructions did not establish an exact deadline or submission format. Check the actual Canvas assignment before submitting.
 
 ## Your hands-on review (about 10 minutes)
@@ -38,6 +38,6 @@ This review complements the earlier classroom experiment; it does not replace La
 ## Your coordination tasks
 
 1. The handoff request to Laura was sent December 2, asking for baseline/variation details, existing test evidence, a buyer-research example, public contact confirmation and a walkthrough. No later reply was found in the email reviewed December 9. Follow up when appropriate.
-2. Alejandro’s December 3 and Al’s December 6 reports are now summarized in HANDOFF.md. The reported guide and wording fixes are included in PR #2. Have the group review the updated PR; do not mark client acceptance complete based on teammate practice tests.
+2. Alejandro’s December 3 and Al’s December 6 reports are now summarized in HANDOFF.md. The guide and wording fixes are merged through PR #2, and the remaining local browser checks passed December 10. Client acceptance still requires Laura’s walkthrough.
 3. Confirm the final deliverable/deadline in Canvas. Completing the prototype and submitting the course assignment are separate steps.
 4. Complete the client walkthrough and record Laura’s acceptance or requested changes before marking the handoff finished.

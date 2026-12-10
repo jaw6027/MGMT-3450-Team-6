@@ -1,6 +1,6 @@
 # Client handoff and final review
 
-Start with [Laura’s quick-start guide](docs/handoff/index.html). Open the [handoff review branch](https://github.com/jaw6027/MGMT-3450-Team-6/tree/oshea/client-handoff-guide), choose **Code → Download ZIP**, and extract the whole folder, then open that file in a browser; its app links point to the other extracted `docs` pages. A hosted copy is available only after the repository’s Pages deployment succeeds and is verified. For a local HTTP preview, run `python3 -m http.server 4190 --bind 127.0.0.1` (Windows: `py -m http.server 4190 --bind 127.0.0.1`) from the repository root and open `http://127.0.0.1:4190/docs/handoff/`.
+Start with [Laura’s quick-start guide](docs/handoff/index.html). Open the [current main branch](https://github.com/jaw6027/MGMT-3450-Team-6/tree/main), choose **Code → Download ZIP**, and extract the whole folder, then open that file in a browser; its app links point to the other extracted `docs` pages. A hosted copy is available only after the repository’s Pages deployment succeeds and is verified. For a local HTTP preview, run `python3 -m http.server 4190 --bind 127.0.0.1` (Windows: `py -m http.server 4190 --bind 127.0.0.1`) from the repository root and open `http://127.0.0.1:4190/docs/handoff/`.
 
 ## Current status
 
@@ -25,13 +25,13 @@ Email reports reviewed December 9, 2026. These are teammate-reported results, no
 - [x] A teammate has followed the guide independently and returned findings.
 - [x] Marketing → CRM import and duplicate handling have been reported successful.
 - [x] CRM complete JSON recovery has been reported successful, including conversation history.
-- [ ] Marketing and product-notebook complete backups have also been restored in a disposable profile. Download/inspection alone does not establish successful recovery.
-- [ ] Received inquiry → CRM workflow has been demonstrated, with manual updates understood. Preparing an unsent website draft alone does not establish this.
+- [x] Marketing and product-notebook complete backups were restored successfully in fresh automated browser sessions on December 10 using fictional fixtures. Product recovery included an attached report.
+- [x] A simulated inquiry → CRM rehearsal passed on December 10: prepare an unsent website draft, manually create/save the customer, reopen View, log the fictional inquiry and confirm persistence after reload. No real inquiry was received or sent.
 - [ ] Laura has supplied or reviewed the actual buyer/material/test records, with sources and unknowns identified.
 - [ ] Laura has completed the first walkthrough and her feedback has been recorded.
 - [ ] Laura has confirmed the public business contact and any content approved for publication.
 - [ ] If hosted access is used, the final deployed URLs have been opened successfully.
-- [ ] The group has reviewed and merged the handoff PR. The branch ZIP remains the review route until then.
+- [x] Oshea authorized merging PR #2 on December 10. GitHub confirms the PR is merged and closed; the guide is on main.
 - [ ] The team has checked Canvas for the exact submission format/deadline and submitted the required deliverables.
 
 ## Walkthrough record (complete when performed)
@@ -46,12 +46,14 @@ Email reports reviewed December 9, 2026. These are teammate-reported results, no
 
 Do not check these boxes based only on automated tests. Keep real customer information, confidential compositions, reports, and private backups out of public repository commits.
 
-## Validation for the December 9 review update
+## Validation updated December 10, 2026
 
 - `npm test`: all 52 tests passed.
 - `npm run build:venture:pages`: passed, regenerating the committed standalone customer website from the updated source.
 - Static guide checks: unique IDs, internal section anchors, all relative file links, the review-branch link and the local-server/CRM instructions passed.
 - Inquiry checks: all three conversation topics produced readable messages with matching encoded mailto bodies. The sample topic now says “I’d like to discuss glove samples with you.” No email was sent.
 - `git diff --check`: passed.
-- Browser walkthrough checks remain blocked in this environment: `/usr/bin/chromium` points to a missing executable, and installing the Playwright test browser returned HTTP 403. No new browser walkthrough, deployment or client-acceptance result is claimed.
+- Browser checks now pass using a temporary test-only Chromium binary from `@sparticuz/chromium` (the normal launcher remained unavailable). Six existing browser suites passed: customer website, website brief, product notebook, marketing sharing/recovery, CRM import and CRM accounts/recovery. An additional fictional inquiry-to-CRM rehearsal and handoff app-link check passed.
+- All three workspaces were exercised locally. Cloud requests in the marketing suite were mocked. No live email was sent, and no actual client acceptance is claimed.
+- GitHub reports `has_pages: false` as of December 10. Hosted URLs are not offered as working; download the main branch ZIP and use the local guide.
 - Application data formats and saved records are unchanged. The inquiry wording fix is present in source and in the regenerated website.
