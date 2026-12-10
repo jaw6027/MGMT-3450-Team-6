@@ -5,6 +5,11 @@ export function prepareInquiry(values){
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('Enter a valid email address.');
  if(!['Buyer discovery','Sample discussion','Distribution or partnership'].includes(interest))throw Error('Choose a conversation topic.');
  const subject=`Buyer inquiry: ${interest} · ${company}`;
- const body=`Hello Laura,\n\nI would like to discuss ${interest.toLowerCase()}.\n\nName: ${name}\nCompany: ${company}\nEmail: ${email}\nRole: ${role||'Not provided'}\nPurchasing timeline: ${timing||'Not provided'}\n\nTasks, sizes, testing requirements, or other questions:\n${needs||'I would like to discuss our needs with you.'}\n\nI understand the work-glove concept is in development and sample availability and finished-glove performance need to be discussed.\n\nThank you,\n${name}`;
+ const opening={
+  'Buyer discovery':'I’d like to discuss my team’s work-glove needs with you.',
+  'Sample discussion':'I’d like to discuss glove samples with you.',
+  'Distribution or partnership':'I’d like to discuss distribution or partnership opportunities with you.'
+ }[interest];
+ const body=`Hello Laura,\n\n${opening}\n\nName: ${name}\nCompany: ${company}\nEmail: ${email}\nRole: ${role||'Not provided'}\nPurchasing timeline: ${timing||'Not provided'}\n\nTasks, sizes, testing requirements, or other questions:\n${needs||'I would like to discuss our needs with you.'}\n\nI understand the work-glove concept is in development and sample availability and finished-glove performance need to be discussed.\n\nThank you,\n${name}`;
  return {body,subject,mailto:`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`};
 }

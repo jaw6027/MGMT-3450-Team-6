@@ -1,6 +1,6 @@
 # Oshea’s final product-notebook review
 
-Prepared December 2, 2026. This is a walkthrough to perform and a record of the handoff review; it does not claim Oshea or Laura has completed the steps below.
+Updated December 9, 2026. This is a walkthrough to perform and a record of the handoff review; it does not claim Oshea or Laura has completed the steps below.
 
 ## Findings already established
 
@@ -37,7 +37,7 @@ This review complements the earlier classroom experiment; it does not replace La
 
 ## Your coordination tasks
 
-1. Review the prepared Outlook draft to Laura requesting one baseline/variation, existing test evidence, one buyer-research example, her public contact address, and availability for a walkthrough. It has not been sent automatically.
-2. Collect Alejandro’s and Al’s findings, make any necessary fixes, and have the group review PR #2.
+1. The handoff request to Laura was sent December 2, asking for baseline/variation details, existing test evidence, a buyer-research example, public contact confirmation and a walkthrough. No later reply was found in the email reviewed December 9. Follow up when appropriate.
+2. Alejandro’s December 3 and Al’s December 6 reports are now summarized in HANDOFF.md. The reported guide and wording fixes are included in PR #2. Have the group review the updated PR; do not mark client acceptance complete based on teammate practice tests.
 3. Confirm the final deliverable/deadline in Canvas. Completing the prototype and submitting the course assignment are separate steps.
 4. Complete the client walkthrough and record Laura’s acceptance or requested changes before marking the handoff finished.
